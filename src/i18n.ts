@@ -32,8 +32,8 @@ const es = {
   prices: {
     heading: 'El precio de tu mascota', title: 'Cada mascota tiene su precio', lead: 'Lo calculamos para tu perro, no con una tabla fija. Esto es lo que lo cambia:',
     factors: { size: ['Tamaño', 'Un perro grande pide más tiempo y más espacio que uno chico.'], behavior: ['Comportamiento', 'Con un perro tranquilo se avanza rápido. Con uno nervioso vamos despacio y con pausas.'], coat: ['Tipo de pelo', 'El pelo largo, rizado o con nudos lleva más trabajo que el corto.'] },
-    guide: 'Para darte una idea', size: 'Tamaño', s: 'Perro chico', m: 'Perro mediano', l: 'Perro grande', to: 'a', quote: 'Pregunta tu precio',
-    note: 'Es un precio aproximado. El tuyo te lo confirmamos por WhatsApp.', ask: 'Pedir mi precio',
+    guide: 'Precios aproximados, en pesos', night: 'por noche', service: 'Servicio', size: 'Tamaño', s: 'Chico', m: 'Mediano', l: 'Grande',
+    note: 'Son rangos para perros. El precio del tuyo te lo confirmamos por WhatsApp.', ask: 'Pedir mi precio',
     other: '¿Tienes gato, conejo u otro animal? Escríbenos y te damos el precio.', short: 'Precio según tu mascota.', book: 'Reservar',
   },
   servicesPage: { title: 'Servicios y precios', lead: 'Tres formas de cuidar a tu mascota en Ixtapa-Zihuatanejo.' },
@@ -91,8 +91,8 @@ const en: Strings = {
   prices: {
     heading: 'The price for your pet', title: 'Every pet has its own price', lead: 'We work it out for your dog instead of using a fixed list. This is what changes it:',
     factors: { size: ['Size', 'A large dog needs more time and space than a small one.'], behavior: ['Behavior', 'With a calm dog the work goes quickly. With a nervous one we go slowly and take breaks.'], coat: ['Type of coat', 'Long, curly or knotted hair takes more work than a short coat.'] },
-    guide: 'To give you an idea', size: 'Size', s: 'Small dog', m: 'Medium dog', l: 'Large dog', to: 'to', quote: 'Ask for your price',
-    note: 'This is an approximate price. We confirm yours on WhatsApp.', ask: 'Get my price',
+    guide: 'Approximate prices, in pesos', night: 'per night', service: 'Service', size: 'Size', s: 'Small', m: 'Medium', l: 'Large',
+    note: 'These are ranges for dogs. We confirm the price for yours on WhatsApp.', ask: 'Get my price',
     other: 'Have a cat, a rabbit or another animal? Message us for a price.', short: 'Priced for your pet.', book: 'Book',
   },
   servicesPage: { title: 'Services and prices', lead: 'Three ways to look after your pet in Ixtapa-Zihuatanejo.' },
@@ -148,8 +148,8 @@ const fr: Strings = {
   prices: {
     heading: 'Le prix pour votre animal', title: 'Chaque animal a son prix', lead: 'Nous le calculons pour votre chien, sans grille fixe. Voici ce qui le fait varier :',
     factors: { size: ['Taille', "Un grand chien demande plus de temps et d'espace qu'un petit."], behavior: ['Comportement', 'Avec un chien calme, on avance vite. Avec un chien nerveux, on va doucement et on fait des pauses.'], coat: ['Type de poil', "Un poil long, frisé ou avec des nœuds demande plus de travail qu'un poil court."] },
-    guide: 'Pour vous donner une idée', size: 'Taille', s: 'Petit chien', m: 'Chien moyen', l: 'Grand chien', to: 'à', quote: 'Demandez votre prix',
-    note: "C'est un prix approximatif. Nous confirmons le vôtre par WhatsApp.", ask: 'Demander mon prix',
+    guide: 'Prix approximatifs, en pesos', night: 'par nuit', service: 'Service', size: 'Taille', s: 'Petit', m: 'Moyen', l: 'Grand',
+    note: 'Ces fourchettes concernent les chiens. Nous confirmons le prix du vôtre par WhatsApp.', ask: 'Demander mon prix',
     other: 'Vous avez un chat, un lapin ou un autre animal ? Écrivez-nous pour connaître le prix.', short: 'Prix selon votre animal.', book: 'Réserver',
   },
   servicesPage: { title: 'Services et prix', lead: 'Trois façons de prendre soin de votre animal à Ixtapa-Zihuatanejo.' },

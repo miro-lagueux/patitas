@@ -49,6 +49,11 @@
         "Signalez-nous les allergies, les plaies ou la peau sensible pour que nous fassions attention.",
         "Un rinçage après la plage est une bonne idée : le sel et le sable assèchent la peau."
       ]
+    },
+    "guide": {
+      "s": [200, 300],
+      "m": [250, 350],
+      "l": [330, 500]
     }
   },
   {
@@ -101,6 +106,11 @@
         "Si c’est sa première fois, dites-nous comment il réagit aux ciseaux et au bruit.",
         "Le brosser à la maison entre les visites évite les nœuds et raccourcit la séance."
       ]
+    },
+    "guide": {
+      "s": [300, 500],
+      "m": [400, 600],
+      "l": [500, 800]
     }
   },
   {
@@ -153,6 +163,11 @@
         "Son carnet de vaccination et les consignes pour tout médicament.",
         "Une couverture ou un jouet qui sent la maison, et un numéro où vous joindre."
       ]
+    },
+    "guide": {
+      "s": [250, 400],
+      "m": [300, 450],
+      "l": [350, 500]
     }
   }
 ]

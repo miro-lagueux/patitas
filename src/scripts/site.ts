@@ -83,10 +83,6 @@ if (booking) {
     select.selectedIndex = [...select.options].findIndex((o) => o.dataset.id === a.dataset.book);
     writeBooking();
   }));
-  $$('[data-book-size]').forEach((a) => a.addEventListener('click', () => {
-    $<HTMLSelectElement>('#b-size')!.selectedIndex = ['s', 'm', 'l'].indexOf(a.dataset.bookSize!);
-    writeBooking();
-  }));
   writeBooking();
 }
 

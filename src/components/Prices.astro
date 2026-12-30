@@ -1,28 +1,34 @@
 ---
-import site from '../data/site.json';
+import services from '../data/services.json';
 import { t, money, type Lang } from '../i18n';
 const { lang, service } = Astro.props as { lang: Lang; service?: string };
 const p = t[lang].prices;
-// Boarding is not priced on the coat, and the guide price was given for work on the dog, not for nights.
+// Boarding is not priced on the coat.
 const boarding = service === 'boarding';
+const rows = services.filter((s) => !service || s.id === service);
+const sizes = ['s', 'm', 'l'] as const;
 const factors = [p.factors.size, p.factors.behavior, ...(boarding ? [] : [p.factors.coat])];
 const colors = ['pink', 'periwinkle', 'sky'];
-const guide = site.priceGuide as Record<'s' | 'm' | 'l', number[] | null>;
 ---
 <div class="prices">
   <ul class="factors">
     {factors.map(([name, text], i) => <li><i class={`drop c-${colors[i]}`}></i><div><h3>{name}</h3><p>{text}</p></div></li>)}
   </ul>
-  {!boarding && <div class="guide">
-    <h3>{p.guide}</h3>
-    <dl>
-      {(['s', 'm', 'l'] as const).map((z) => {
-        const range = guide[z];
-        return <div><dt>{p[z]}</dt><dd class:list={['price', { ask: !range }]}>{range ? <>{money(lang, range[0])} {p.to} {money(lang, range[1])} <small>MXN</small></> : <a href="#book" data-book-size={z}>{p.quote}</a>}</dd></div>;
-      })}
-    </dl>
+  <div class="guide">
+    <h3 id="guide">{p.guide}</h3>
+    <table aria-labelledby="guide">
+      <thead><tr><th scope="col"><span class="sr">{p.service}</span></th>{sizes.map((z) => <th scope="col">{p[z]}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((s) => (
+          <tr>
+            <th scope="row">{s.name[lang]}{s.id === 'boarding' && <small>{p.night}</small>}</th>
+            {sizes.map((z) => <td class="price">{money(lang, s.guide[z][0])}–{s.guide[z][1]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
     <p>{p.note}</p>
-  </div>}
+  </div>
   <a class="btn" href="#book" data-book={service}>{p.ask}</a>
   <p class="aside">{p.other}</p>
 </div>

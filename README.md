@@ -7,8 +7,7 @@ Astro builds static pages, and a small Cloudflare Worker (`worker/index.ts`) ope
 
 | What | Where |
 | --- | --- |
-| Service text | `src/data/services.json` |
-| Guide price per dog size | `priceGuide` in `src/data/site.json` (`null` shows "ask for your price") |
+| Service text and approximate prices (`guide`) | `src/data/services.json` |
 | Products and prices | `src/data/products.json` |
 | Phone, WhatsApp, Facebook, Instagram, map, delivery | `src/data/site.json` |
 | Photos | add the file to `src/assets/photos/`, then a line in `src/data/gallery.json` |
@@ -16,6 +15,11 @@ Astro builds static pages, and a small Cloudflare Worker (`worker/index.ts`) ope
 
 Phone photos carry the GPS position where they were taken. Remove it before adding them
 (`mogrify -strip photo.jpg`), because this repository is public.
+
+## Service prices
+
+The ranges in `services.json` are estimates from other Mexican pet businesses, checked in December 2026.
+Karla has not confirmed them yet.
 
 ## Sample products
 
