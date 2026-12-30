@@ -51,7 +51,7 @@ const business = {
     <a class="skip" href="#main">{s.skip}</a>
     <header class="top">
       <div class="wrap top-row">
-        <a class="logo" href={home}><img src={`/brand/patitas-horizontal-color${lang === 'es' ? '' : `-${lang}`}.svg`} alt={`Patitas, ${s.tagline.toLowerCase()}`} width="170" height="54" /></a>
+        <a class="logo" href={home}><img src={`/brand/patitas-badge-solid${lang === 'es' ? '' : `-${lang}`}.svg`} alt={`Patitas, ${s.tagline.toLowerCase()}`} width="148" height="148" /></a>
         <nav aria-label={s.menu} id="nav">
           {nav.map((id) => <a href={routes[id][lang]} aria-current={page === id ? 'page' : undefined}>{s.nav[id]}</a>)}
         </nav>

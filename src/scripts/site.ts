@@ -13,6 +13,10 @@ const whatsapp = (text: string) => `https://wa.me/${config.whatsapp}?text=${enco
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const play = (v: HTMLVideoElement | null) => void v?.play().catch(() => {});
 
+const shrink = () => document.body.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', shrink, { passive: true });
+shrink();
+
 const menu = $('[data-menu]')!;
 menu.addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
