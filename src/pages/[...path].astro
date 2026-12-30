@@ -24,6 +24,15 @@ const s = t[lang];
 <Layout lang={lang} page={page}>
   {page === 'home' && <>
     <Hero lang={lang} />
+    <section class="wrap care">
+      <h2>{s.care.title}</h2>
+      <p class="lead">{s.care.lead}</p>
+      <div class="care-list">
+        {['boarding', 'bath', 'grooming'].map((id) => services.find((v) => v.id === id)!).map((v) => (
+          <article class={`care-${v.color}`}><h3><a href={servicePaths(v.slug)[lang]}>{v.title[lang]}</a></h3><p>{v.text[lang]}</p></article>
+        ))}
+      </div>
+    </section>
     <section class="wrap split" id="prices">
       <div>
         <h2>{s.prices.title}</h2>
