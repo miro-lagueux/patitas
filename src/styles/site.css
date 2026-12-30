@@ -72,8 +72,7 @@ form{display:grid;gap:18px;background:var(--mist);color:var(--ink);border-radius
 form input:not([type=checkbox]),form select{width:100%;min-height:52px;padding:8px 14px;border:2px solid #B9A3DC;border-radius:14px;background:#fff;font-weight:400}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .check{display:flex;align-items:center;gap:12px;min-height:44px}.check input{width:24px;height:24px;accent-color:var(--purple);flex:none}
 
-.concept{position:relative;margin:0}.concept figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}.tips+.concept{margin-top:36px;aspect-ratio:4/3}
-.picked small{display:block}
+.concept{margin:0}.tips+.concept{margin-top:36px;aspect-ratio:4/3}
 .page-head{background:var(--lilac)}.page-head .wrap{padding-block:104px clamp(36px,6vw,76px)}.page-head p:not(.sample){font-size:20px;margin-top:14px;max-width:52ch}.page-head .btn{margin-top:28px}.tall{min-height:58svh;display:grid;align-items:center}
 .service-list{padding-block:clamp(40px,6vw,80px)}.service{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:clamp(44px,6vw,80px)}.service:nth-child(even) .service-media{order:2}
 .service-media{aspect-ratio:1;max-height:480px;width:100%;border-radius:36px;overflow:hidden}.service-media video,.service-media img{width:100%;height:100%;object-fit:cover}

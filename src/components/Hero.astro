@@ -47,7 +47,7 @@ const rings = [
         {services.map((s, i) => (
           <p data-info={s.id} hidden={i > 0}>
             <b>{s.name[lang]}.</b> {p.short}{' '}
-            <a href={servicePaths(s.slug)[lang]}>{h.more}</a>{!s.video && <small>{t[lang].concept.label}</small>}
+            <a href={servicePaths(s.slug)[lang]}>{h.more}</a>
           </p>
         ))}
       </div>

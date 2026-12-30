@@ -16,10 +16,11 @@ Astro builds static pages, and a small Cloudflare Worker (`worker/index.ts`) ope
 Phone photos carry the GPS position where they were taken. Remove it before adding them
 (`mogrify -strip photo.jpg`), because this repository is public.
 
-## AI pictures
+## Placeholder pictures
 
-The pictures in `src/assets/concepts/` are AI concepts of the place, not photos. `PlaceImage.astro` shows them with a
-visible label. Keep the label until they are replaced with real photos.
+The pictures in `src/assets/concepts/` are temporary concepts, not photos of the place. To swap in real ones, replace
+`bath.jpg`, `grooming.jpg` and `yard.jpg` there, and `public/media/boarding.jpg` (square, 800 px) for the front page.
+Then update `placeAlt` in `src/i18n.ts`.
 
 ## Service prices
 
