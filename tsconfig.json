@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "astro/client"],
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "resolveJsonModule": true, "allowImportingTsExtensions": true
+  },
+  "include": ["src/**/*.ts", "worker/**/*.ts", "test/**/*.ts"]
+}

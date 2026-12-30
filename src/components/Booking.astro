@@ -1,0 +1,35 @@
+---
+import services from '../data/services.json';
+import site from '../data/site.json';
+import { t, type Lang } from '../i18n';
+const { lang, service } = Astro.props as { lang: Lang; service?: string };
+const b = t[lang].book;
+---
+<section class="booking" id="book">
+  <div class="wrap booking-grid">
+    <div class="booking-copy">
+      <h2>{b.title}</h2>
+      <p>{b.lead}</p>
+      <figure class="bubble"><figcaption>{b.preview}</figcaption><p data-preview>{b.msg.hi}</p></figure>
+      <p class="call">{b.call} <a href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p>
+      <p class="call"><a href={site.maps} target="_blank" rel="noopener">{t[lang].map}</a></p>
+    </div>
+    <form data-booking data-msg={JSON.stringify({ ...b.msg, coat: b.coat, behavior: b.behavior })} autocomplete="off">
+      <label for="b-pet">{b.pet}<input id="b-pet" name="pet" type="text" maxlength="40" /></label>
+      <div class="pair">
+        <label for="b-kind">{b.kind}<select id="b-kind" name="kind">{b.kinds.map((k) => <option>{k}</option>)}</select></label>
+        <label for="b-size">{t[lang].prices.size}<select id="b-size" name="size">{b.sizes.map((x) => <option>{x}</option>)}</select></label>
+      </div>
+      <div class="pair">
+        <label for="b-coat">{b.coat}<select id="b-coat" name="coat">{b.coats.map((x) => <option>{x}</option>)}</select></label>
+        <label for="b-behavior">{b.behavior}<select id="b-behavior" name="behavior">{b.behaviors.map((x) => <option>{x}</option>)}</select></label>
+      </div>
+      <div class="pair">
+        <label for="b-service">{b.service}<select id="b-service" name="service">{services.map((s) => <option value={s.name[lang]} data-id={s.id} selected={s.id === service}>{s.name[lang]}</option>)}</select></label>
+        <label for="b-date">{b.date}<input id="b-date" name="date" type="date" /></label>
+      </div>
+      <label class="check" for="b-home"><input id="b-home" name="home" type="checkbox" />{b.home}</label>
+      <a class="btn" data-send href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(b.msg.hi)}`} target="_blank" rel="noopener">{b.send}</a>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import ProductArt from './ProductArt.astro';
+import { t, money, type Lang } from '../i18n';
+import site from '../data/site.json';
+const { lang, product } = Astro.props as { lang: Lang; product: any };
+const s = t[lang].shop;
+const first = product.variants[0];
+---
+<article class="product" data-product={product.id}>
+  <div class={`product-art field-${product.field}`}>
+    <ProductArt kind={product.kind} colors={product.colors} title={product.name[lang]} />
+    {!site.productsConfirmed && <span class="art-note">{s.drawing}</span>}
+  </div>
+  <div class="product-body">
+    <h3>{product.name[lang]}</h3>
+    <p>{product.text[lang]}</p>
+    <fieldset class="options">
+      <legend class="sr">{s.option}: {product.name[lang]}</legend>
+      {product.variants.map((v: any, i: number) => (
+        <label><input type="radio" name={`v-${product.id}`} value={v.id} data-price={v.price} checked={i === 0} /><span>{v.label}</span></label>
+      ))}
+    </fieldset>
+    <div class="buy">
+      <span class="price" data-product-price>{money(lang, first.price)} <small>MXN</small></span>
+      <button class="btn small" type="button" data-add>{s.add}</button>
+    </div>
+  </div>
+</article>

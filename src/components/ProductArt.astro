@@ -1,0 +1,30 @@
+---
+interface Props { kind: string; colors: string[]; title: string }
+const { kind, colors: [base, a, b], title } = Astro.props;
+const leash = 'M78 92C40 60 58 24 96 30C134 36 128 82 92 104C40 138 60 196 130 184C214 170 300 120 328 170C350 214 262 236 196 232C140 230 120 262 158 280';
+const short = 'M92 96C48 62 70 22 112 30C152 38 144 88 106 110C70 140 120 200 210 214C240 220 262 232 280 250';
+const paths: Record<string, { strap: string[]; clip?: [number, number, number]; ring?: [number, number] }> = {
+  leash: { strap: [leash], clip: [158, 280, -60] },
+  short: { strap: [short], clip: [280, 250, -45] },
+  harness: { strap: ['M200 152C136 152 132 40 200 40C268 40 264 152 200 152Z', 'M200 152C74 152 78 290 200 290C322 290 326 152 200 152Z', 'M200 152L200 290'], ring: [200, 152] },
+  set: { strap: ['M130 142C80 142 76 50 130 50C184 50 180 142 130 142Z', 'M130 142C30 142 34 262 130 262C226 262 230 142 130 142Z', 'M130 142L130 262', 'M296 84C262 58 278 26 310 32C342 38 336 76 306 94C262 122 360 150 338 196C324 226 290 220 282 246'], clip: [282, 246, 10], ring: [130, 142] },
+};
+const art = paths[kind];
+const w = kind === 'set' ? 17 : 22;
+---
+<svg viewBox="0 0 400 320" role="img" aria-label={title}>
+  {art.strap.map((d) => (
+    <g fill="none" stroke-linejoin="round">
+      <path d={d} stroke={base} stroke-width={w} stroke-linecap="round" />
+      <path d={d} stroke={a} stroke-width={w * 0.56} stroke-dasharray="7 11" />
+      <path d={d} stroke={b} stroke-width={w * 0.26} stroke-dasharray="7 11" stroke-dashoffset="9" />
+    </g>
+  ))}
+  {art.ring && <circle cx={art.ring[0]} cy={art.ring[1]} r="13" fill="none" stroke="#fff" stroke-width="13" />}
+  {art.ring && <circle cx={art.ring[0]} cy={art.ring[1]} r="13" fill="none" stroke="#8B7F99" stroke-width="6" />}
+  {art.clip && (
+    <g transform={`translate(${art.clip[0]} ${art.clip[1]}) rotate(${art.clip[2]})`} fill="none" stroke="#8B7F99" stroke-width="6" stroke-linecap="round">
+      <path d="M0 0V9" stroke-width="12" /><path d="M0 12C-14 18 -12 38 0 38C10 38 12 28 8 20" />
+    </g>
+  )}
+</svg>

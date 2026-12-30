@@ -1,0 +1,32 @@
+---
+import { getImage } from 'astro:assets';
+import items from '../data/gallery.json';
+import { t, type Lang } from '../i18n';
+const { lang, mode } = Astro.props as { lang: Lang; mode: 'grid' | 'strip' };
+const g = t[lang].photos;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const list = await Promise.all(items.map(async (it: any) => {
+  if (it.video) return { ...it, thumb: `/media/${it.video}.jpg`, full: `/media/${it.video}.mp4` };
+  const src = files[`../assets/photos/${it.file}`]?.default;
+  if (!src) throw new Error(`gallery.json names a photo that is not in src/assets/photos: ${it.file}`);
+  const [thumb, full] = await Promise.all([getImage({ src, width: 800, format: 'webp' }), getImage({ src, width: Math.min(1600, src.width), format: 'webp' })]);
+  return { ...it, thumb: thumb.src, full: full.src };
+}));
+---
+<div class={`gallery ${mode}`} data-gallery tabindex={mode === 'strip' ? 0 : undefined} role={mode === 'strip' ? 'group' : undefined} aria-label={mode === 'strip' ? g.title : undefined}>
+  {list.map((it) => (
+    <button type="button" class:list={{ wide: it.wide }} data-full={it.full} data-type={it.video ? 'video' : 'image'} aria-label={`${g.open}: ${it.alt[lang]}`}>
+      <img src={it.thumb} alt={it.alt[lang]} loading="lazy" />
+      {it.video && <svg class="play" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M19 14l16 10-16 10z" /></svg>}
+    </button>
+  ))}
+</div>
+<dialog class="lightbox" data-lightbox aria-label={g.title}>
+  <div class="stage" data-stage></div>
+  <p data-caption></p>
+  <div class="lb-actions">
+    <button type="button" class="btn small ghost" data-prev>{g.prev}</button>
+    <button type="button" class="btn small ghost" data-next>{g.next}</button>
+    <button type="button" class="btn small" data-close>{t[lang].close}</button>
+  </div>
+</dialog>

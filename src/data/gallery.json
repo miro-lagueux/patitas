@@ -1,0 +1,67 @@
+[
+  {
+    "video": "bath",
+    "alt": {
+      "es": "Un bulldog enjabonado en la tina mientras le lavan la cara",
+      "en": "A soapy bulldog in the tub having its face washed",
+      "fr": "Un bouledogue savonné dans le bac pendant qu'on lui lave la tête"
+    }
+  },
+  {
+    "file": "pomeranian-trim.jpg",
+    "alt": {
+      "es": "Corte a tijera a un pomerania sobre la mesa",
+      "en": "A pomeranian getting a scissor trim on the table",
+      "fr": "Un spitz nain sur la table pendant une coupe aux ciseaux"
+    }
+  },
+  {
+    "file": "frenchies-gate.jpg",
+    "alt": {
+      "es": "Dos bulldogs franceses esperan detrás de la reja",
+      "en": "Two French bulldogs waiting behind the gate",
+      "fr": "Deux bouledogues français attendent derrière la barrière"
+    }
+  },
+  {
+    "file": "bath-bulldog-foam.jpg",
+    "alt": {
+      "es": "Un bulldog con espuma en el lomo dentro de la tina",
+      "en": "A bulldog in the tub with foam on its back",
+      "fr": "Un bouledogue dans le bac, de la mousse sur le dos"
+    }
+  },
+  {
+    "video": "grooming",
+    "alt": {
+      "es": "Un pomerania en la mesa durante su corte",
+      "en": "A pomeranian on the table during a trim",
+      "fr": "Un spitz nain sur la table pendant sa coupe"
+    }
+  },
+  {
+    "video": "boarding",
+    "alt": {
+      "es": "Dos bulldogs franceses miran a la cámara desde el corredor",
+      "en": "Two French bulldogs looking at the camera from the porch",
+      "fr": "Deux bouledogues français regardent la caméra depuis la terrasse"
+    }
+  },
+  {
+    "file": "pomeranian-paw.jpg",
+    "alt": {
+      "es": "Un pomerania da la pata durante el arreglo",
+      "en": "A pomeranian holding out a paw while being groomed",
+      "fr": "Un spitz nain tend la patte pendant le toilettage"
+    }
+  },
+  {
+    "file": "fenced-yard.jpg",
+    "wide": true,
+    "alt": {
+      "es": "El patio cercado, con palmeras y sombra",
+      "en": "The fenced yard, with palms and shade",
+      "fr": "La cour clôturée, avec des palmiers et de l'ombre"
+    }
+  }
+]

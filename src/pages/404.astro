@@ -1,0 +1,10 @@
+---
+import Layout from '../components/Layout.astro';
+import { t, routes, langs, langName } from '../i18n';
+---
+<Layout lang="es" page="home" notFound>
+  <section class="page-head tall"><div class="wrap">
+    <h1>{t.es.notFound}</h1>
+    {langs.map((l) => <p lang={l}><a href={routes.home[l]}>{t[l].thanks.back}</a> ({langName[l]})</p>)}
+  </div></section>
+</Layout>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "woven-leash", "kind": "leash", "field": "lilac", "colors": ["#7440C9", "#F49AC8", "#F6F1FD"],
+    "name": { "es": "Correa tejida", "en": "Woven leash", "fr": "Laisse tissée" },
+    "text": {
+      "es": "Correa artesanal mexicana para el paseo de todos los días.",
+      "en": "A handcrafted Mexican leash for everyday walks.",
+      "fr": "Une laisse artisanale mexicaine pour les promenades de tous les jours."
+    },
+    "variants": [ { "id": "120", "label": "1.2 m", "price": 280 }, { "id": "180", "label": "1.8 m", "price": 340 } ]
+  },
+  {
+    "id": "woven-harness", "kind": "harness", "field": "pink", "colors": ["#2B1B3F", "#F49AC8", "#7CC4F2"],
+    "name": { "es": "Arnés tejido", "en": "Woven harness", "fr": "Harnais tissé" },
+    "text": {
+      "es": "Arnés artesanal mexicano que reparte la fuerza en el pecho, no en el cuello.",
+      "en": "A handcrafted Mexican harness that puts the pull on the chest, not the neck.",
+      "fr": "Un harnais artisanal mexicain qui répartit la traction sur le poitrail, pas sur le cou."
+    },
+    "variants": [ { "id": "s", "label": "S", "price": 420 }, { "id": "m", "label": "M", "price": 480 }, { "id": "l", "label": "L", "price": 540 } ]
+  },
+  {
+    "id": "short-leash", "kind": "short", "field": "sky", "colors": ["#2B1B3F", "#7CC4F2", "#F49AC8"],
+    "name": { "es": "Correa corta", "en": "Short leash", "fr": "Laisse courte" },
+    "text": {
+      "es": "Para llevar a tu perro cerca en el mercado, el malecón o la calle.",
+      "en": "Keeps your dog close at the market, on the waterfront or in the street.",
+      "fr": "Pour garder votre chien près de vous au marché, sur le front de mer ou dans la rue."
+    },
+    "variants": [ { "id": "60", "label": "60 cm", "price": 220 } ]
+  },
+  {
+    "id": "set", "kind": "set", "field": "periwinkle", "colors": ["#7440C9", "#7CC4F2", "#F6F1FD"],
+    "name": { "es": "Juego de arnés y correa", "en": "Harness and leash set", "fr": "Ensemble harnais et laisse" },
+    "text": {
+      "es": "Arnés y correa de 1.2 m con el mismo tejido.",
+      "en": "A harness and a 1.2 m leash in the same weave.",
+      "fr": "Un harnais et une laisse de 1,2 m du même tissage."
+    },
+    "variants": [ { "id": "s", "label": "S", "price": 640 }, { "id": "m", "label": "M", "price": 700 }, { "id": "l", "label": "L", "price": 760 } ]
+  }
+]

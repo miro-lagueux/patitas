@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bath",
+    "color": "sky",
+    "media": "bath",
+    "name": {
+      "es": "Baño",
+      "en": "Bath",
+      "fr": "Bain"
+    },
+    "text": {
+      "es": "Baño con champú en nuestra tina elevada, con calma y a mano. Tu mascota sale limpia y fresca, algo que con el calor de la costa se agradece.",
+      "en": "A shampoo bath in our raised tub, done by hand and without rushing. Your pet comes out clean and cool, which counts for a lot in the coastal heat.",
+      "fr": "Un bain au shampoing dans notre bac surélevé, à la main et sans se presser. Votre animal en ressort propre et rafraîchi, un vrai plus sous la chaleur de la côte."
+    },
+    "slug": {
+      "es": "bano-para-perros",
+      "en": "dog-bath",
+      "fr": "bain-pour-chien"
+    },
+    "title": {
+      "es": "Baño para perros en Ixtapa y Zihuatanejo",
+      "en": "Dog baths in Ixtapa and Zihuatanejo",
+      "fr": "Bain pour chien à Ixtapa et Zihuatanejo"
+    },
+    "meta": {
+      "es": "Baño a mano y con champú para tu perro en Ixtapa-Zihuatanejo. Pide tu precio y reserva por WhatsApp.",
+      "en": "Hand shampoo baths for your dog in Ixtapa-Zihuatanejo, Mexico. Get your price and book on WhatsApp.",
+      "fr": "Bain à la main avec shampoing pour votre chien à Ixtapa-Zihuatanejo. Demandez votre prix et réservez par WhatsApp."
+    },
+    "tipsTitle": {
+      "es": "Antes del baño",
+      "en": "Before the bath",
+      "fr": "Avant le bain"
+    },
+    "tips": {
+      "es": [
+        "Si tiene nudos, dinos al reservar. Es mejor desenredarlos antes de mojar el pelo.",
+        "Avísanos de alergias, heridas o piel sensible para tratarlo con cuidado.",
+        "Después de la playa conviene un enjuague: la sal y la arena resecan la piel."
+      ],
+      "en": [
+        "If the coat has knots, tell us when you book. They come out more easily before the hair gets wet.",
+        "Let us know about allergies, wounds or sensitive skin so we can take care.",
+        "A rinse after the beach is a good idea: salt and sand dry out the skin."
+      ],
+      "fr": [
+        "S’il a des nœuds, dites-le en réservant. Ils se défont mieux avant de mouiller le poil.",
+        "Signalez-nous les allergies, les plaies ou la peau sensible pour que nous fassions attention.",
+        "Un rinçage après la plage est une bonne idée : le sel et le sable assèchent la peau."
+      ]
+    }
+  },
+  {
+    "id": "grooming",
+    "color": "pink",
+    "media": "grooming",
+    "name": {
+      "es": "Estética",
+      "en": "Grooming",
+      "fr": "Toilettage"
+    },
+    "text": {
+      "es": "Corte y cepillado sobre la mesa, con tijera y paciencia. Cuéntanos cómo te gusta el corte o pídenos una idea según su pelo.",
+      "en": "Cutting and brushing on the table, with scissors and patience. Tell us the cut you like, or ask us what suits your pet's coat.",
+      "fr": "Coupe et brossage sur la table, aux ciseaux et avec patience. Dites-nous la coupe que vous aimez, ou demandez-nous ce qui convient à son poil."
+    },
+    "slug": {
+      "es": "estetica-canina",
+      "en": "dog-grooming",
+      "fr": "toilettage-pour-chien"
+    },
+    "title": {
+      "es": "Estética canina en Ixtapa y Zihuatanejo",
+      "en": "Dog grooming in Ixtapa and Zihuatanejo",
+      "fr": "Toilettage pour chien à Ixtapa et Zihuatanejo"
+    },
+    "meta": {
+      "es": "Corte y cepillado para perros en Ixtapa-Zihuatanejo, con tijera y paciencia. Pide tu precio y reserva por WhatsApp.",
+      "en": "Haircuts and brushing for dogs in Ixtapa-Zihuatanejo, Mexico, with scissors and patience. Get your price and book on WhatsApp.",
+      "fr": "Coupe et brossage pour chiens à Ixtapa-Zihuatanejo, aux ciseaux et avec patience. Demandez votre prix et réservez par WhatsApp."
+    },
+    "tipsTitle": {
+      "es": "Para que el corte salga bien",
+      "en": "For a cut you will like",
+      "fr": "Pour une coupe réussie"
+    },
+    "tips": {
+      "es": [
+        "Mándanos una foto del corte que te gusta y una de tu perro como está hoy.",
+        "Si es su primera vez, cuéntanos cómo reacciona a las tijeras y al ruido.",
+        "Cepillarlo en casa entre visitas evita nudos y hace la sesión más corta."
+      ],
+      "en": [
+        "Send us a photo of the cut you like and one of your dog as it looks today.",
+        "If it is a first visit, tell us how your dog reacts to scissors and noise.",
+        "Brushing at home between visits prevents knots and keeps the session short."
+      ],
+      "fr": [
+        "Envoyez-nous une photo de la coupe que vous aimez et une de votre chien aujourd’hui.",
+        "Si c’est sa première fois, dites-nous comment il réagit aux ciseaux et au bruit.",
+        "Le brosser à la maison entre les visites évite les nœuds et raccourcit la séance."
+      ]
+    }
+  },
+  {
+    "id": "boarding",
+    "color": "periwinkle",
+    "media": "boarding",
+    "name": {
+      "es": "Pensión",
+      "en": "Boarding",
+      "fr": "Pension"
+    },
+    "text": {
+      "es": "¿Sales de viaje? Tu mascota se queda con nosotros, con sombra, patio cercado y compañía. Dinos las fechas y te confirmamos el lugar.",
+      "en": "Going away? Your pet stays with us, with shade, a fenced yard and company. Send us your dates and we'll confirm the space.",
+      "fr": "Vous partez ? Votre animal reste chez nous, avec de l'ombre, une cour clôturée et de la compagnie. Envoyez-nous vos dates et nous confirmons la place."
+    },
+    "slug": {
+      "es": "pension-para-mascotas",
+      "en": "pet-boarding",
+      "fr": "pension-pour-animaux"
+    },
+    "title": {
+      "es": "Pensión para mascotas en Ixtapa y Zihuatanejo",
+      "en": "Pet boarding in Ixtapa and Zihuatanejo",
+      "fr": "Pension pour animaux à Ixtapa et Zihuatanejo"
+    },
+    "meta": {
+      "es": "Deja a tu perro u otra mascota en buenas manos mientras viajas. Pensión con patio cercado en Ixtapa-Zihuatanejo.",
+      "en": "Leave your dog or other pet in good hands while you travel. Boarding with a fenced yard in Ixtapa-Zihuatanejo, Mexico.",
+      "fr": "Laissez votre chien ou autre animal entre de bonnes mains pendant votre voyage. Pension avec cour clôturée à Ixtapa-Zihuatanejo."
+    },
+    "tipsTitle": {
+      "es": "Qué traer",
+      "en": "What to bring",
+      "fr": "Quoi apporter"
+    },
+    "tips": {
+      "es": [
+        "Su comida de siempre, para no cambiarle la dieta de golpe.",
+        "Su cartilla de vacunación y las instrucciones de cualquier medicina.",
+        "Una cobija o un juguete que huela a casa y un teléfono donde encontrarte."
+      ],
+      "en": [
+        "The food your pet is used to, so the diet doesn’t change overnight.",
+        "The vaccination record and instructions for any medicine.",
+        "A blanket or toy that smells of home, and a phone number where we can reach you."
+      ],
+      "fr": [
+        "Sa nourriture habituelle, pour ne pas changer son alimentation d’un coup.",
+        "Son carnet de vaccination et les consignes pour tout médicament.",
+        "Une couverture ou un jouet qui sent la maison, et un numéro où vous joindre."
+      ]
+    }
+  }
+]

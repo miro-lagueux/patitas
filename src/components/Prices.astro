@@ -1,0 +1,28 @@
+---
+import site from '../data/site.json';
+import { t, money, type Lang } from '../i18n';
+const { lang, service } = Astro.props as { lang: Lang; service?: string };
+const p = t[lang].prices;
+// Boarding is not priced on the coat, and the guide price was given for work on the dog, not for nights.
+const boarding = service === 'boarding';
+const factors = [p.factors.size, p.factors.behavior, ...(boarding ? [] : [p.factors.coat])];
+const colors = ['pink', 'periwinkle', 'sky'];
+const guide = site.priceGuide as Record<'s' | 'm' | 'l', number[] | null>;
+---
+<div class="prices">
+  <ul class="factors">
+    {factors.map(([name, text], i) => <li><i class={`drop c-${colors[i]}`}></i><div><h3>{name}</h3><p>{text}</p></div></li>)}
+  </ul>
+  {!boarding && <div class="guide">
+    <h3>{p.guide}</h3>
+    <dl>
+      {(['s', 'm', 'l'] as const).map((z) => {
+        const range = guide[z];
+        return <div><dt>{p[z]}</dt><dd class:list={['price', { ask: !range }]}>{range ? <>{money(lang, range[0])} {p.to} {money(lang, range[1])} <small>MXN</small></> : <a href="#book" data-book-size={z}>{p.quote}</a>}</dd></div>;
+      })}
+    </dl>
+    <p>{p.note}</p>
+  </div>}
+  <a class="btn" href="#book" data-book={service}>{p.ask}</a>
+  <p class="aside">{p.other}</p>
+</div>

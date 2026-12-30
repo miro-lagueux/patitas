@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/fredoka/wght.css';
+import '@fontsource-variable/figtree/wght.css';
+import '../styles/site.css';
+import site from '../data/site.json';
+import products from '../data/products.json';
+import { t, routes, langs, langName, absolute, htmlLang, type Lang, type PageId } from '../i18n';
+interface Props { lang: Lang; page: PageId; notFound?: boolean; paths?: Record<Lang, string>; title?: string; description?: string; schema?: object }
+const { lang, page, notFound = false, paths = routes[Astro.props.page as PageId], schema } = Astro.props;
+const s = t[lang];
+const title = Astro.props.title ?? s.meta[page][0];
+const description = Astro.props.description ?? s.meta[page][1];
+const url = (l: Lang) => absolute(paths[l]);
+const home = routes.home[lang];
+const catalog = Object.fromEntries(products.map((p) => [p.id, { name: p.name[lang], variants: Object.fromEntries(p.variants.map((v) => [v.id, [v.label, v.price]])) }]));
+const config = { lang, whatsapp: site.whatsapp, catalog, cart: s.cart, added: s.shop.added };
+// The shop stays out of Google until its products are real.
+const hidden = page === 'thanks' || notFound || (page === 'shop' && !site.productsConfirmed);
+const nav = ['services', 'shop', 'photos'] as const;
+const business = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': absolute('/#patitas'), name: 'Patitas Spa de mascotas', url: absolute(routes.home[lang]), description,
+  telephone: `+${site.whatsapp}`, image: new URL('/brand/og.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ixtapa-Zihuatanejo', addressRegion: 'Guerrero', addressCountry: 'MX' },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng }, hasMap: site.maps, areaServed: ['Ixtapa', 'Zihuatanejo'],
+  sameAs: [site.facebook, site.instagram],
+};
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{notFound ? s.notFound : title}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    {!notFound && <link rel="canonical" href={url(lang)} />}
+    {!notFound && langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={url(l)} />)}
+    {!notFound && <link rel="alternate" hreflang="x-default" href={url('es')} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={new URL('/brand/og.png', Astro.site).href} />
+    <meta name="theme-color" content="#E4D7F8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {page === 'home' && !notFound && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class={`page-${page}`}>
+    <a class="skip" href="#main">{s.skip}</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="logo" href={home}><img src={`/brand/patitas-horizontal-color${lang === 'es' ? '' : `-${lang}`}.svg`} alt={`Patitas, ${s.tagline.toLowerCase()}`} width="170" height="54" /></a>
+        <nav aria-label={s.menu} id="nav">
+          {nav.map((id) => <a href={routes[id][lang]} aria-current={page === id ? 'page' : undefined}>{s.nav[id]}</a>)}
+        </nav>
+        <div class="langs" role="group" aria-label={s.language}>
+          {langs.map((l) => <a href={paths[l]} lang={htmlLang[l]} hreflang={htmlLang[l]} aria-label={langName[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+        </div>
+        <button type="button" class="cart-btn" data-cart-open aria-label={s.cart.open}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8zM8.5 10V7a3.5 3.5 0 0 1 7 0v3" /></svg>
+          <span data-cart-count hidden>0</span>
+        </button>
+        <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label={s.menu}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap foot">
+        <img src="/brand/badge-white.svg" alt="" width="120" height="120" />
+        <div><h2>{s.footer.contact}</h2><p>{s.footer.place}</p><p><a href={site.maps} target="_blank" rel="noopener">{s.map}</a></p><p><a href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p><p><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></p></div>
+        <div><h2>{s.footer.pages}</h2>{nav.map((id) => <p><a href={routes[id][lang]}>{s.nav[id]}</a></p>)}</div>
+        <div><h2>{s.footer.social}</h2><p><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></p><p><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></p></div>
+      </div>
+    </footer>
+    <dialog class="cart" data-cart aria-labelledby="cart-title">
+      <div class="cart-head"><h2 id="cart-title">{s.cart.title}</h2><button type="button" class="btn small ghost" data-cart-close>{s.close}</button></div>
+      <ul data-cart-list></ul>
+      <div data-cart-empty><p>{s.cart.empty}</p><a class="btn small" href={routes.shop[lang]}>{s.cart.emptyCta}</a></div>
+      <div data-cart-foot hidden>
+        <p class="total"><span>{s.cart.total}</span><b data-cart-total></b></p>
+        {!site.productsConfirmed && <p class="sample">{s.shop.sample}</p>}
+        <p class="note" data-cart-note role="status"></p>
+        <button type="button" class="btn" data-pay hidden>{s.cart.pay}</button>
+        <a class="btn" data-ask target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}`} hidden>{s.cart.ask}</a>
+        <p class="fine" data-pay-info hidden>{s.shop.pay} {site.delivery.enabled ? s.shop.delivery : s.shop.pickup}</p>
+      </div>
+    </dialog>
+    <div class="toast" data-toast role="status"></div>
+    <script type="application/json" id="config" set:html={JSON.stringify(config).replaceAll('<', '\\u003c')} />
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

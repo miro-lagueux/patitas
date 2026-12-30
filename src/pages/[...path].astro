@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Prices from '../components/Prices.astro';
+import Booking from '../components/Booking.astro';
+import Gallery from '../components/Gallery.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ServiceMedia from '../components/ServiceMedia.astro';
+import ProductArt from '../components/ProductArt.astro';
+import services from '../data/services.json';
+import products from '../data/products.json';
+import site from '../data/site.json';
+import yard from '../assets/photos/fenced-yard.jpg';
+import { t, routes, servicePaths, langs, type Lang, type PageId } from '../i18n';
+
+export function getStaticPaths() {
+  return (Object.keys(routes) as PageId[]).flatMap((page) =>
+    langs.map((lang) => ({ params: { path: routes[page][lang].replace(/^\/|\/$/g, '') || undefined }, props: { page, lang } })));
+}
+const { page, lang } = Astro.props as { page: PageId; lang: Lang };
+const s = t[lang];
+---
+<Layout lang={lang} page={page}>
+  {page === 'home' && <>
+    <Hero lang={lang} />
+    <section class="wrap split" id="prices">
+      <div>
+        <h2>{s.prices.title}</h2>
+        <p class="lead">{s.prices.lead}</p>
+        <Image src={yard} alt="" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 500px" class="yard" />
+      </div>
+      <Prices lang={lang} />
+    </section>
+    <section class="shop-band">
+      <div class="wrap shop-teaser">
+        <ProductArt kind="set" colors={['#2B1B3F', '#F49AC8', '#7CC4F2']} title={s.shop.drawing} />
+        <div>
+          <h2>{s.shop.title}</h2>
+          <p class="lead">{s.shop.lead}</p>
+          <a class="btn" href={routes.shop[lang]}>{s.shop.cta}</a>
+        </div>
+      </div>
+    </section>
+    <section class="photos-band">
+      <div class="wrap band-head"><div><h2>{s.photos.title}</h2><p class="lead">{s.photos.lead}</p></div><a class="btn ghost" href={routes.photos[lang]}>{s.photos.cta}</a></div>
+      <Gallery lang={lang} mode="strip" />
+    </section>
+    <Booking lang={lang} />
+  </>}
+
+  {page === 'services' && <>
+    <section class="page-head"><div class="wrap"><h1>{s.servicesPage.title}</h1><p>{s.servicesPage.lead}</p></div></section>
+    <div class="wrap service-list">
+      {services.map((v) => (
+        <article id={v.id} class="service">
+          <ServiceMedia service={v} />
+          <div>
+            <h2><a href={servicePaths(v.slug)[lang]}>{v.name[lang]}</a></h2>
+            <p>{v.text[lang]}</p>
+            <div class="actions"><a class="btn small" href="#book" data-book={v.id}>{s.prices.book}</a><a class="btn small ghost" href={servicePaths(v.slug)[lang]}>{s.hero.more}</a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="wrap split" id="prices"><div><h2>{s.prices.title}</h2><p class="lead">{s.prices.lead}</p></div><Prices lang={lang} /></section>
+    <Booking lang={lang} />
+  </>}
+
+  {page === 'shop' && <>
+    <section class="page-head"><div class="wrap"><h1>{s.shop.title}</h1><p>{s.shop.lead}</p>{!site.productsConfirmed && <p class="sample">{s.shop.sample}</p>}</div></section>
+    <div class="wrap products">{products.map((p) => <ProductCard lang={lang} product={p} />)}</div>
+    <p class="wrap aside shop-info">{site.delivery.enabled ? s.shop.delivery : s.shop.pickup}</p>
+  </>}
+
+  {page === 'photos' && <>
+    <section class="page-head"><div class="wrap"><h1>{s.photos.title}</h1><p>{s.photos.lead}</p></div></section>
+    <div class="wrap"><Gallery lang={lang} mode="grid" />
+      <p class="aside follow">{s.photos.follow} <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>, <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>.</p></div>
+  </>}
+
+  {page === 'thanks' && <section class="page-head tall" data-thanks><div class="wrap"><h1>{s.thanks.title}</h1><p>{s.thanks.text}</p><p>{s.thanks.oxxo}</p><a class="btn" href={routes.home[lang]}>{s.thanks.back}</a></div></section>}
+</Layout>

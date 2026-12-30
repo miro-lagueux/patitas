@@ -1,0 +1,24 @@
+{
+  "productsConfirmed": false,
+  "phoneDisplay": "+52 755 136 9414",
+  "whatsapp": "527551369414",
+  "facebook": "https://www.facebook.com/patitascleanandspa/",
+  "instagram": "https://www.instagram.com/laperruqueria_dogbarbershop_/",
+  "delivery": {
+    "enabled": false,
+    "price": 0
+  },
+  "maps": "https://maps.google.com/?cid=4563302463986373712",
+  "geo": {
+    "lat": 17.6622201,
+    "lng": -101.5990606
+  },
+  "priceGuide": {
+    "s": [
+      300,
+      500
+    ],
+    "m": null,
+    "l": null
+  }
+}
