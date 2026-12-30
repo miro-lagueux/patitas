@@ -6,7 +6,7 @@ import Prices from '../components/Prices.astro';
 import Booking from '../components/Booking.astro';
 import Gallery from '../components/Gallery.astro';
 import ProductCard from '../components/ProductCard.astro';
-import ServiceMedia from '../components/ServiceMedia.astro';
+import PlaceImage from '../components/PlaceImage.astro';
 import ProductArt from '../components/ProductArt.astro';
 import services from '../data/services.json';
 import products from '../data/products.json';
@@ -54,7 +54,7 @@ const s = t[lang];
     <div class="wrap service-list">
       {services.map((v) => (
         <article id={v.id} class="service">
-          <ServiceMedia service={v} />
+          <PlaceImage lang={lang} id={v.id} />
           <div>
             <h2><a href={servicePaths(v.slug)[lang]}>{v.name[lang]}</a></h2>
             <p>{v.text[lang]}</p>

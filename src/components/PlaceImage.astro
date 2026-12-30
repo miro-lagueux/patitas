@@ -1,0 +1,15 @@
+---
+// AI concepts of the place, not photos of it. The visible label must stay with the picture.
+import { Image } from 'astro:assets';
+import bath from '../assets/concepts/bath.jpg';
+import grooming from '../assets/concepts/grooming.jpg';
+import boarding from '../assets/concepts/yard.jpg';
+import { t, type Lang } from '../i18n';
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const src = { bath, grooming, boarding }[id]!;
+const c = t[lang].concept;
+---
+<figure class="service-media concept">
+  <Image src={src} alt={c.alt[id as keyof typeof c.alt]} widths={[480, 800, 1024]} sizes="(max-width: 860px) 100vw, 560px" />
+  <figcaption>{c.label}</figcaption>
+</figure>

@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import Booking from './Booking.astro';
 import ServiceMedia from './ServiceMedia.astro';
+import PlaceImage from './PlaceImage.astro';
 import services from '../data/services.json';
 import Prices from './Prices.astro';
 import { t, routes, servicePaths, absolute, type Lang } from '../i18n';
@@ -22,14 +23,14 @@ const schema = [
       <p>{v.text[lang]}</p>
       <a class="btn" href="#book">{s.hero.book}</a>
     </div>
-    <ServiceMedia service={v} />
+    {v.video ? <ServiceMedia service={v} /> : <PlaceImage lang={lang} id={id} />}
   </div></section>
   <div class="wrap split service-detail">
     <div>
       <h2>{s.prices.heading}</h2>
       <Prices lang={lang} service={id} />
     </div>
-    <div><h2>{v.tipsTitle[lang]}</h2><ul class="tips">{v.tips[lang].map((x) => <li><i class={`drop c-${v.color}`}></i>{x}</li>)}</ul></div>
+    <div><h2>{v.tipsTitle[lang]}</h2><ul class="tips">{v.tips[lang].map((x) => <li><i class={`drop c-${v.color}`}></i>{x}</li>)}</ul>{v.video && <PlaceImage lang={lang} id={id} />}</div>
   </div>
   <div class="wrap others"><h2>{s.others}</h2><div class="chips">
     {services.filter((x) => x.id !== id).map((x) => <a href={servicePaths(x.slug)[lang]}><i class={`drop c-${x.color}`}></i>{x.name[lang]}</a>)}

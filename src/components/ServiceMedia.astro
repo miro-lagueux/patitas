@@ -1,6 +1,6 @@
 ---
-const { service } = Astro.props as { service: { media: string; video: boolean } };
+const { service } = Astro.props as { service: { media: string } };
 ---
 <div class="service-media">
-  {service.video ? <video src={`/media/${service.media}.mp4`} poster={`/media/${service.media}.jpg`} muted loop playsinline preload="none" data-inview aria-hidden="true"></video> : <img src={`/media/${service.media}.jpg`} alt="" loading="lazy" />}
+  <video src={`/media/${service.media}.mp4`} poster={`/media/${service.media}.jpg`} muted loop playsinline preload="none" data-inview aria-hidden="true"></video>
 </div>

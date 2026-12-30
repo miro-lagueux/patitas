@@ -16,6 +16,11 @@ Astro builds static pages, and a small Cloudflare Worker (`worker/index.ts`) ope
 Phone photos carry the GPS position where they were taken. Remove it before adding them
 (`mogrify -strip photo.jpg`), because this repository is public.
 
+## AI pictures
+
+The pictures in `src/assets/concepts/` are AI concepts of the place, not photos. `PlaceImage.astro` shows them with a
+visible label. Keep the label until they are replaced with real photos.
+
 ## Service prices
 
 The ranges in `services.json` are estimates from other Mexican pet businesses, checked in December 2026.
