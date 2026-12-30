@@ -11,7 +11,7 @@ import ProductArt from '../components/ProductArt.astro';
 import services from '../data/services.json';
 import products from '../data/products.json';
 import site from '../data/site.json';
-import yard from '../assets/photos/fenced-yard.jpg';
+import portrait from '../assets/photos/bulldog-portrait.jpg';
 import { t, routes, servicePaths, langs, type Lang, type PageId } from '../i18n';
 
 export function getStaticPaths() {
@@ -28,7 +28,7 @@ const s = t[lang];
       <div>
         <h2>{s.prices.title}</h2>
         <p class="lead">{s.prices.lead}</p>
-        <Image src={yard} alt="" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 500px" class="yard" />
+        <Image src={portrait} alt="" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 500px" class="portrait" />
       </div>
       <Prices lang={lang} />
     </section>

@@ -1,6 +1,7 @@
 [
   {
     "video": "bath",
+    "wide": true,
     "alt": {
       "es": "Un bulldog enjabonado en la tina mientras le lavan la cara",
       "en": "A soapy bulldog in the tub having its face washed",
@@ -8,27 +9,19 @@
     }
   },
   {
-    "file": "pomeranian-trim.jpg",
+    "file": "pomeranian-portrait.jpg",
     "alt": {
-      "es": "Corte a tijera a un pomerania sobre la mesa",
-      "en": "A pomeranian getting a scissor trim on the table",
-      "fr": "Un spitz nain sur la table pendant une coupe aux ciseaux"
+      "es": "Un pomerania da la pata en la mesa de estética",
+      "en": "A pomeranian holding out a paw on the grooming table",
+      "fr": "Un spitz nain tend la patte sur la table de toilettage"
     }
   },
   {
-    "file": "frenchies-gate.jpg",
+    "file": "bulldog-portrait.jpg",
     "alt": {
-      "es": "Dos bulldogs franceses esperan detrás de la reja",
-      "en": "Two French bulldogs waiting behind the gate",
-      "fr": "Deux bouledogues français attendent derrière la barrière"
-    }
-  },
-  {
-    "file": "bath-bulldog-foam.jpg",
-    "alt": {
-      "es": "Un bulldog con espuma en el lomo dentro de la tina",
-      "en": "A bulldog in the tub with foam on its back",
-      "fr": "Un bouledogue dans le bac, de la mousse sur le dos"
+      "es": "Un bulldog mira a la cámara durante su baño",
+      "en": "A bulldog looking at the camera during a bath",
+      "fr": "Un bouledogue regarde la caméra pendant son bain"
     }
   },
   {
@@ -40,28 +33,11 @@
     }
   },
   {
-    "video": "boarding",
+    "file": "bulldog-bath.jpg",
     "alt": {
-      "es": "Dos bulldogs franceses miran a la cámara desde el corredor",
-      "en": "Two French bulldogs looking at the camera from the porch",
-      "fr": "Deux bouledogues français regardent la caméra depuis la terrasse"
-    }
-  },
-  {
-    "file": "pomeranian-paw.jpg",
-    "alt": {
-      "es": "Un pomerania da la pata durante el arreglo",
-      "en": "A pomeranian holding out a paw while being groomed",
-      "fr": "Un spitz nain tend la patte pendant le toilettage"
-    }
-  },
-  {
-    "file": "fenced-yard.jpg",
-    "wide": true,
-    "alt": {
-      "es": "El patio cercado, con palmeras y sombra",
-      "en": "The fenced yard, with palms and shade",
-      "fr": "La cour clôturée, avec des palmiers et de l'ombre"
+      "es": "Un bulldog con espuma en el lomo dentro de la tina",
+      "en": "A bulldog in the tub with foam on its back",
+      "fr": "Un bouledogue dans le bac, de la mousse sur le dos"
     }
   }
 ]

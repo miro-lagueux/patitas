@@ -3,6 +3,7 @@
     "id": "bath",
     "color": "sky",
     "media": "bath",
+    "video": true,
     "name": {
       "es": "Baño",
       "en": "Bath",
@@ -60,6 +61,7 @@
     "id": "grooming",
     "color": "pink",
     "media": "grooming",
+    "video": true,
     "name": {
       "es": "Estética",
       "en": "Grooming",
@@ -117,6 +119,7 @@
     "id": "boarding",
     "color": "periwinkle",
     "media": "boarding",
+    "video": false,
     "name": {
       "es": "Pensión",
       "en": "Boarding",

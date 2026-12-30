@@ -25,7 +25,7 @@ const rings = [
         <div class="porthole">
           {services.map((s, i) => (
             <div class="pane" data-pane={s.id} hidden={i > 0}>
-              <video src={`/media/${s.media}.mp4`} poster={`/media/${s.media}.jpg`} muted loop playsinline preload={i === 0 ? 'auto' : 'none'} aria-hidden="true"></video>
+              {s.video ? <video src={`/media/${s.media}.mp4`} poster={`/media/${s.media}.jpg`} muted loop playsinline preload={i === 0 ? 'auto' : 'none'} aria-hidden="true"></video> : <img src={`/media/${s.media}.jpg`} alt="" />}
             </div>
           ))}
         </div>
