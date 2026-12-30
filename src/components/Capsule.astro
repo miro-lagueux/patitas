@@ -1,0 +1,23 @@
+---
+import { capsule } from '../capsule';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = t[lang].capsule;
+const file = capsule(lang)!;
+---
+<div class="capsule" data-capsule>
+  <svg viewBox="0 0 1000 1000" aria-hidden="true">
+    <ellipse class="ring s-pink" cx="491.54" cy="502.82" rx="462.95" ry="434.75" transform="rotate(-32 491.54 502.82)" />
+    <ellipse class="ring s-periwinkle" cx="506.58" cy="493.42" rx="441.8" ry="470" transform="rotate(24 506.58 493.42)" />
+    <ellipse class="ring s-sky" cx="503.76" cy="511.28" rx="462.95" ry="434.75" transform="rotate(68 503.76 511.28)" />
+  </svg>
+  <div class="capsule-card">
+    <video src={file.video} poster={file.poster} width="720" height="1280" muted loop playsinline preload="metadata" aria-label={c.description}></video>
+    <div class="capsule-actions">
+      <button type="button" class="btn small" data-sound data-on={c.mute} data-off={c.sound}>{c.sound}</button>
+      <button type="button" class="round" data-toggle data-play={c.play} data-stop={c.pause} aria-label={c.play}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M6 4v12M14 4v12" /><path class="i-play" d="M6 4l10 6-10 6z" /></svg>
+      </button>
+    </div>
+  </div>
+</div>

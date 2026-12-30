@@ -6,6 +6,7 @@ import site from '../data/site.json';
 import products from '../data/products.json';
 import services from '../data/services.json';
 import { t, routes, servicePaths, langs, langName, absolute, htmlLang, type Lang, type PageId } from '../i18n';
+import { capsuleSchema } from '../capsule';
 interface Props { lang: Lang; page: PageId; notFound?: boolean; paths?: Record<Lang, string>; title?: string; description?: string; schema?: object }
 const { lang, page, notFound = false, paths = routes[Astro.props.page as PageId], schema } = Astro.props;
 const s = t[lang];
@@ -48,7 +49,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'P
     <meta name="theme-color" content="#E4D7F8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {!hidden && <script type="application/ld+json" set:html={JSON.stringify(page === 'home' ? [business, website] : business)} />}
+    {!hidden && <script type="application/ld+json" set:html={JSON.stringify(page === 'home' ? [business, website, capsuleSchema(lang)].filter(Boolean) : business)} />}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body class={`page-${page}`}>

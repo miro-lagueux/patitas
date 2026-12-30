@@ -57,6 +57,34 @@ if (paw) {
   show(ids[0]);
 }
 
+const capsule = $('[data-capsule]');
+if (capsule) {
+  const video = $<HTMLVideoElement>('video', capsule)!;
+  const sound = $('[data-sound]', capsule)!;
+  const toggle = $('[data-toggle]', capsule)!;
+  let stopped = calm;
+  const label = () => {
+    capsule.classList.toggle('paused', video.paused);
+    toggle.setAttribute('aria-label', video.paused ? toggle.dataset.play! : toggle.dataset.stop!);
+    sound.textContent = video.muted ? sound.dataset.off! : sound.dataset.on!;
+  };
+  for (const event of ['play', 'pause', 'volumechange', 'ended']) video.addEventListener(event, label);
+  const flip = () => { stopped = !video.paused; if (video.paused) play(video); else video.pause(); };
+  toggle.addEventListener('click', flip);
+  video.addEventListener('click', flip);
+  // With sound it plays once from the start. Muted, it loops.
+  sound.addEventListener('click', () => {
+    video.muted = !video.muted;
+    video.loop = video.muted;
+    if (!video.muted) video.currentTime = 0;
+    stopped = false;
+    play(video);
+  });
+  video.addEventListener('ended', () => { stopped = true; });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!stopped) play(video); }, { threshold: 0.25 }).observe(video);
+  label();
+}
+
 if (!calm) {
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? play(e.target as HTMLVideoElement) : (e.target as HTMLVideoElement).pause();

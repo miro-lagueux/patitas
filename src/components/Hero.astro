@@ -1,5 +1,7 @@
 ---
 import services from '../data/services.json';
+import Capsule from './Capsule.astro';
+import { capsule } from '../capsule';
 import { t, servicePaths, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const h = t[lang].hero, p = t[lang].prices;
@@ -21,7 +23,7 @@ const rings = [
         <a class="btn ghost" href="#prices">{h.prices}</a>
       </div>
     </div>
-    <div class="paw-side" data-paw>
+    {capsule(lang) ? <Capsule lang={lang} /> : <div class="paw-side" data-paw>
       <div class="badge">
         <div class="porthole">
           {services.map((s, i) => (
@@ -52,6 +54,6 @@ const rings = [
           </p>
         ))}
       </div>
-    </div>
+    </div>}
   </div>
 </section>

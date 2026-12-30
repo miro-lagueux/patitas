@@ -16,6 +16,12 @@ Astro builds static pages, and a small Cloudflare Worker (`worker/index.ts`) ope
 Phone photos carry the GPS position where they were taken. Remove it before adding them
 (`mogrify -strip photo.jpg`), because this repository is public.
 
+## Video capsule
+
+The front page shows `public/media/capsule-<lang>.mp4` with its poster `capsule-<lang>.jpg` (`es`, `en`, `fr`). A language
+without those two files shows the service circle instead. Keep each video 720 x 1280 and under about 5 MB:
+`ffmpeg -i in.mp4 -vf scale=720:-2 -c:v libx264 -crf 25 -preset slow -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out.mp4`
+
 ## Placeholder pictures
 
 The pictures in `src/assets/concepts/` are temporary concepts, not photos of the place. To swap in real ones, replace

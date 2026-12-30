@@ -42,6 +42,12 @@ nav{display:flex;gap:4px}nav a{padding:10px 14px;color:var(--ink);font-weight:60
 .spin{transform-origin:500px 500px;animation:spin 48s linear infinite}.spin:nth-child(2){animation-duration:66s;animation-direction:reverse}.spin:nth-child(3){animation-duration:84s}.paused .spin{animation-play-state:paused}@keyframes spin{to{transform:rotate(1turn)}}
 
 .pane{position:absolute;inset:0}.pane video,.pane img{width:100%;height:100%;object-fit:cover}
+.capsule{position:relative;display:grid;place-items:center}
+.capsule>svg{position:absolute;width:min(108%,calc((100svh - 140px)*1.02),620px);max-width:none;pointer-events:none}
+.capsule-card{position:relative;width:min(100%,372px,calc((100svh - 140px)*9/16));min-width:min(100%,270px);border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgb(43 27 63/.18)}
+.capsule video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
+.capsule-actions{position:absolute;inset:auto 14px 14px;display:flex;justify-content:center;gap:10px}
+.round{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--lilac)}.round svg{width:18px;fill:var(--ink);stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 15px;border:2px solid transparent;border-radius:999px;background:#fff;font-weight:600;font-size:16px}
 .chips button:hover{border-color:var(--orchid)}.chips button[aria-pressed=true]{border-color:var(--purple)}
