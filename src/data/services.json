@@ -55,6 +55,20 @@
       "s": [200, 300],
       "m": [250, 350],
       "l": [330, 500]
+    },
+    "faq": {
+      "es": [
+        ["¿Cuánto cuesta bañar a un perro en Ixtapa-Zihuatanejo?", "Alrededor de {range} MXN, según el tamaño, el pelo y el comportamiento de tu perro."],
+        ["¿Van a domicilio?", "Puedes pedirlo. Marca «Prefiero que vengan a mi casa» en el formulario, dinos si estás en Ixtapa o en Zihuatanejo y te confirmamos por WhatsApp."]
+      ],
+      "en": [
+        ["How much does a dog bath cost in Ixtapa-Zihuatanejo?", "Roughly {range} MXN, depending on your dog's size, coat and behavior."],
+        ["Do you come to the house?", "You can ask for it. Tick “I'd like you to come to my home” in the form, tell us if you are in Ixtapa or Zihuatanejo, and we'll confirm on WhatsApp."]
+      ],
+      "fr": [
+        ["Combien coûte un bain pour chien à Ixtapa-Zihuatanejo ?", "Environ {range} MXN, selon la taille, le poil et le comportement de votre chien."],
+        ["Vous déplacez-vous à domicile ?", "Vous pouvez le demander. Cochez « Je préfère que vous veniez chez moi » dans le formulaire, dites-nous si vous êtes à Ixtapa ou à Zihuatanejo et nous confirmons par WhatsApp."]
+      ]
     }
   },
   {
@@ -83,9 +97,9 @@
       "fr": "Toilettage pour chien à Ixtapa et Zihuatanejo"
     },
     "meta": {
-      "es": "Corte y cepillado para perros en Ixtapa-Zihuatanejo, con tijera y paciencia. Pide tu precio y reserva por WhatsApp.",
-      "en": "Haircuts and brushing for dogs in Ixtapa-Zihuatanejo, Mexico, with scissors and patience. Get your price and book on WhatsApp.",
-      "fr": "Coupe et brossage pour chiens à Ixtapa-Zihuatanejo, aux ciseaux et avec patience. Demandez votre prix et réservez par WhatsApp."
+      "es": "Estética y peluquería canina en Ixtapa-Zihuatanejo: corte y cepillado con tijera y paciencia. Pide tu precio y reserva por WhatsApp.",
+      "en": "Dog groomer in Ixtapa-Zihuatanejo, Mexico: haircuts and brushing with scissors and patience. Get your price and book on WhatsApp.",
+      "fr": "Toiletteur pour chien à Ixtapa-Zihuatanejo : coupe et brossage aux ciseaux, avec patience. Demandez votre prix et réservez par WhatsApp."
     },
     "tipsTitle": {
       "es": "Para que el corte salga bien",
@@ -113,6 +127,20 @@
       "s": [300, 500],
       "m": [400, 600],
       "l": [500, 800]
+    },
+    "faq": {
+      "es": [
+        ["¿Cuánto cuesta la estética canina en Ixtapa-Zihuatanejo?", "Alrededor de {range} MXN, según el tamaño, el pelo y el comportamiento de tu perro."],
+        ["¿Van a domicilio?", "Puedes pedirlo. Marca «Prefiero que vengan a mi casa» en el formulario, dinos si estás en Ixtapa o en Zihuatanejo y te confirmamos por WhatsApp."]
+      ],
+      "en": [
+        ["How much does dog grooming cost in Ixtapa-Zihuatanejo?", "Roughly {range} MXN, depending on your dog's size, coat and behavior."],
+        ["Do you come to the house?", "You can ask for it. Tick “I'd like you to come to my home” in the form, tell us if you are in Ixtapa or Zihuatanejo, and we'll confirm on WhatsApp."]
+      ],
+      "fr": [
+        ["Combien coûte le toilettage d'un chien à Ixtapa-Zihuatanejo ?", "Environ {range} MXN, selon la taille, le poil et le comportement de votre chien."],
+        ["Vous déplacez-vous à domicile ?", "Vous pouvez le demander. Cochez « Je préfère que vous veniez chez moi » dans le formulaire, dites-nous si vous êtes à Ixtapa ou à Zihuatanejo et nous confirmons par WhatsApp."]
+      ]
     }
   },
   {
@@ -136,14 +164,14 @@
       "fr": "pension-pour-animaux"
     },
     "title": {
-      "es": "Pensión para mascotas en Ixtapa y Zihuatanejo",
-      "en": "Pet boarding in Ixtapa and Zihuatanejo",
-      "fr": "Pension pour animaux à Ixtapa et Zihuatanejo"
+      "es": "Pensión para perros y mascotas en Ixtapa y Zihuatanejo",
+      "en": "Dog and pet boarding in Ixtapa and Zihuatanejo",
+      "fr": "Pension pour chien et animaux à Ixtapa et Zihuatanejo"
     },
     "meta": {
-      "es": "Deja a tu perro u otra mascota en buenas manos mientras viajas. Pensión con patio cercado en Ixtapa-Zihuatanejo.",
-      "en": "Leave your dog or other pet in good hands while you travel. Boarding with a fenced yard in Ixtapa-Zihuatanejo, Mexico.",
-      "fr": "Laissez votre chien ou autre animal entre de bonnes mains pendant votre voyage. Pension avec cour clôturée à Ixtapa-Zihuatanejo."
+      "es": "¿Buscas pensión u hotel para perros en Ixtapa-Zihuatanejo? Tu mascota se queda con patio cercado y sombra mientras viajas. Reserva por WhatsApp.",
+      "en": "Looking for dog boarding or a pet hotel in Ixtapa-Zihuatanejo, Mexico? Your pet stays with a fenced yard and shade while you travel. Book on WhatsApp.",
+      "fr": "Vous cherchez une pension pour chien à Ixtapa-Zihuatanejo ? Votre animal séjourne avec cour clôturée et ombre pendant votre voyage. Réservez par WhatsApp."
     },
     "tipsTitle": {
       "es": "Qué traer",
@@ -171,6 +199,26 @@
       "s": [250, 400],
       "m": [300, 450],
       "l": [350, 500]
+    },
+    "faq": {
+      "es": [
+        ["¿Cuánto cuesta la pensión para perros en Ixtapa-Zihuatanejo?", "Alrededor de {range} MXN por noche. Depende del tamaño y del comportamiento de tu perro."],
+        ["¿Es lo mismo que un hotel para perros?", "Sí. Pensión, hospedaje u hotel para perros: tu mascota se queda a dormir con nosotros mientras estás fuera."],
+        ["¿Reciben gatos y otras mascotas?", "Escríbenos qué animal es y tus fechas. Te decimos si podemos recibirlo y a qué precio."],
+        ["Estoy de vacaciones en Ixtapa. ¿Puedo dejar a mi perro?", "Sí. Mándanos las fechas por WhatsApp antes de tu viaje y te confirmamos si hay lugar."]
+      ],
+      "en": [
+        ["How much does dog boarding cost in Ixtapa-Zihuatanejo?", "Roughly {range} MXN per night. It depends on your dog's size and behavior."],
+        ["Is it the same as a dog hotel or kennel?", "It serves the same purpose: your pet sleeps at our place while you are away."],
+        ["Do you take cats and other pets?", "Tell us which animal and your dates. We'll say if we can take it, and the price."],
+        ["I'm on vacation in Ixtapa. Can I leave my dog with you?", "Yes. Send us your dates on WhatsApp before your trip and we'll confirm if there is space."]
+      ],
+      "fr": [
+        ["Combien coûte une pension pour chien à Ixtapa-Zihuatanejo ?", "Environ {range} MXN par nuit. Le prix dépend de la taille et du comportement de votre chien."],
+        ["Est-ce la même chose qu'un hôtel pour chien ?", "Oui. Pension, garde ou hôtel pour chien : votre animal dort chez nous pendant votre absence."],
+        ["Acceptez-vous les chats et les autres animaux ?", "Dites-nous de quel animal il s'agit et vos dates. Nous vous dirons si nous pouvons l'accueillir, et à quel prix."],
+        ["Je suis en vacances à Ixtapa. Puis-je vous laisser mon chien ?", "Oui. Envoyez-nous vos dates par WhatsApp avant le voyage et nous confirmons s'il y a de la place."]
+      ]
     }
   }
 ]

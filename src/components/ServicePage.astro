@@ -5,14 +5,15 @@ import ServiceMedia from './ServiceMedia.astro';
 import PlaceImage from './PlaceImage.astro';
 import services from '../data/services.json';
 import Prices from './Prices.astro';
-import { t, routes, servicePaths, absolute, type Lang } from '../i18n';
+import { t, routes, servicePaths, absolute, money, type Lang } from '../i18n';
 const { lang, id } = Astro.props as { lang: Lang; id: string };
 const v = services.find((x) => x.id === id)!;
 const s = t[lang];
+const range = `${money(lang, v.guide.s[0])}–${v.guide.l[1]}`;
 const paths = servicePaths(v.slug);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Service', name: v.title[lang], serviceType: v.name[lang], description: v.meta[lang], url: absolute(paths[lang]), areaServed: ['Ixtapa', 'Zihuatanejo'], provider: { '@type': 'LocalBusiness', '@id': absolute('/#patitas'), name: 'Patitas Spa de mascotas' } },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[s.homeLabel, routes.home[lang]], [s.servicesPage.title, routes.services[lang]], [v.name[lang], paths[lang]]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[s.homeLabel, routes.home[lang]], [s.nav.services, routes.services[lang]], [v.name[lang], paths[lang]]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })) },
 ];
 ---
 <Layout lang={lang} page="services" paths={paths} title={`${v.title[lang]} | Patitas`} description={v.meta[lang]} schema={schema}>
@@ -32,6 +33,7 @@ const schema = [
     </div>
     <div><h2>{v.tipsTitle[lang]}</h2><ul class="tips">{v.tips[lang].map((x) => <li><i class={`drop c-${v.color}`}></i>{x}</li>)}</ul>{v.video && <PlaceImage lang={lang} id={id} />}</div>
   </div>
+  <section class="wrap faq"><h2>{s.care.faq}</h2><div>{v.faq[lang].map(([q, a]) => <div><h3>{q}</h3><p>{a.replace('{range}', range)}</p></div>)}</div></section>
   <div class="wrap others"><h2>{s.others}</h2><div class="chips">
     {services.filter((x) => x.id !== id).map((x) => <a href={servicePaths(x.slug)[lang]}><i class={`drop c-${x.color}`}></i>{x.name[lang]}</a>)}
   </div></div>

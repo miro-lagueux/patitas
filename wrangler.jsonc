@@ -15,5 +15,11 @@
   "ratelimits": [
     { "name": "CHECKOUT_LIMIT", "namespace_id": "7551", "simple": { "limit": 10, "period": 60 } }
   ],
+  // Test copies that Cloudflare builds for pull requests. They count visitors apart from the live site.
+  "previews": {
+    "ratelimits": [
+      { "name": "CHECKOUT_LIMIT", "namespace_id": "7552", "simple": { "limit": 10, "period": 60 } }
+    ]
+  },
   "observability": { "enabled": true }
 }

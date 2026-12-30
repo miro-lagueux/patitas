@@ -22,7 +22,7 @@ const colors = ['pink', 'periwinkle', 'sky'];
         {rows.map((s) => (
           <tr>
             <th scope="row">{s.name[lang]}{s.id === 'boarding' && <small>{p.night}</small>}</th>
-            {sizes.map((z) => <td class="price">{money(lang, s.guide[z][0])}–{s.guide[z][1]}</td>)}
+            {sizes.map((z) => <td class="price">{money(lang, s.guide[z][0])}–{s.guide[z][1]} <small>MXN</small></td>)}
           </tr>
         ))}
       </tbody>

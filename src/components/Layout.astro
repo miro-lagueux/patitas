@@ -4,7 +4,8 @@ import '@fontsource-variable/figtree/wght.css';
 import '../styles/site.css';
 import site from '../data/site.json';
 import products from '../data/products.json';
-import { t, routes, langs, langName, absolute, htmlLang, type Lang, type PageId } from '../i18n';
+import services from '../data/services.json';
+import { t, routes, servicePaths, langs, langName, absolute, htmlLang, type Lang, type PageId } from '../i18n';
 interface Props { lang: Lang; page: PageId; notFound?: boolean; paths?: Record<Lang, string>; title?: string; description?: string; schema?: object }
 const { lang, page, notFound = false, paths = routes[Astro.props.page as PageId], schema } = Astro.props;
 const s = t[lang];
@@ -18,12 +19,13 @@ const config = { lang, whatsapp: site.whatsapp, catalog, cart: s.cart, added: s.
 const hidden = page === 'thanks' || notFound || (page === 'shop' && !site.productsConfirmed);
 const nav = ['services', 'shop', 'photos'] as const;
 const business = {
-  '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': absolute('/#patitas'), name: 'Patitas Spa de mascotas', url: absolute(routes.home[lang]), description,
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': absolute('/#patitas'), name: 'Patitas Spa de mascotas', alternateName: 'Patitas', url: absolute('/'), description: s.meta.home[1],
   telephone: `+${site.whatsapp}`, image: new URL('/brand/og.png', Astro.site).href,
   address: { '@type': 'PostalAddress', addressLocality: 'Ixtapa-Zihuatanejo', addressRegion: 'Guerrero', addressCountry: 'MX' },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng }, hasMap: site.maps, areaServed: ['Ixtapa', 'Zihuatanejo'],
-  sameAs: [site.facebook, site.instagram],
+  sameAs: [site.facebook, site.instagram], currenciesAccepted: 'MXN',
 };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Patitas Spa de mascotas', alternateName: 'Patitas', url: absolute('/') };
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -38,13 +40,15 @@ const business = {
     {!notFound && <link rel="alternate" hreflang="x-default" href={url('es')} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Patitas Spa de mascotas" />
+    <meta property="og:locale" content={{ es: 'es_MX', en: 'en_US', fr: 'fr_CA' }[lang]} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url(lang)} />
     <meta property="og:image" content={new URL('/brand/og.png', Astro.site).href} />
     <meta name="theme-color" content="#E4D7F8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {page === 'home' && !notFound && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
+    {!hidden && <script type="application/ld+json" set:html={JSON.stringify(page === 'home' ? [business, website] : business)} />}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body class={`page-${page}`}>
@@ -70,7 +74,7 @@ const business = {
       <div class="wrap foot">
         <img src="/brand/badge-white.svg" alt="" width="120" height="120" />
         <div><h2>{s.footer.contact}</h2><p>{s.footer.place}</p><p><a href={site.maps} target="_blank" rel="noopener">{s.map}</a></p><p><a href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p><p><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></p></div>
-        <div><h2>{s.footer.pages}</h2>{nav.map((id) => <p><a href={routes[id][lang]}>{s.nav[id]}</a></p>)}</div>
+        <div><h2>{s.footer.pages}</h2>{nav.map((id) => <p><a href={routes[id][lang]}>{s.nav[id]}</a></p>)}{services.map((v) => <p><a href={servicePaths(v.slug)[lang]}>{v.name[lang]}</a></p>)}</div>
         <div><h2>{s.footer.social}</h2><p><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></p><p><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></p></div>
       </div>
     </footer>

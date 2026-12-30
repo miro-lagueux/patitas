@@ -158,7 +158,7 @@ const draw = () => {
       Object.assign(document.createElement('b'), { textContent: String(l.qty) }),
       button('+', `${config.cart.more}: ${full}`, () => change(l, 1), l.qty >= 10),
     );
-    li.append(name, qty, Object.assign(document.createElement('span'), { className: 'line-price', textContent: money(price * l.qty) }));
+    li.append(name, qty, Object.assign(document.createElement('span'), { className: 'line-price', textContent: `${money(price * l.qty)} MXN` }));
     return li;
   }));
   ask.href = whatsapp([config.cart.message, ...lines.map((l) => `${l.qty} x ${config.catalog[l.id].name} (${variantOf(l)[0]})`)].join('\n'));
